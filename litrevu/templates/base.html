@@ -1,21 +1,30 @@
+{% load static %}
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+
+    {% block extra_css %}
+    {% endblock %}
+
     <title>{% block title %}LITRevu{% endblock title %}</title>
 
 </head>
 
 <body>
+    <div class="page-container">
+        {% include "includes/header.html" %}
 
-    {% include "includes/header.html" %}
-
-    <main>
-        {% block content %}
-        {% endblock content %}
-    </main>
-
+        <main class="{% block main_class %}{% endblock %}">
+            {% block content %}
+            {% endblock content %}
+        </main>
+    </div>
 </body>
 </html>
