@@ -1,4 +1,11 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'authentication/css/signup.css' %}">
+{% endblock %}
+
+{% block main_class %}signup-page{% endblock %}
 
 {% block title %}
 Formulaire d'inscription - LITRevu
@@ -8,17 +15,63 @@ Formulaire d'inscription - LITRevu
 
 <h2>Inscrivez-vous</h2>
 
-<form method="post">
-    {% csrf_token %}
+<section class="signup-form">
+    <form id="signup-form" method="post">
+        {% csrf_token %}
 
-    {{ form.as_p }}
+        <div class="form-field">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+            {{ form.username.help_text }}
+            {{ form.username.errors }}
+        </div>
 
-    <button type="submit">
+        <div class="form-field">
+            {{ form.first_name.label_tag }}
+            {{ form.first_name }}
+            {{ form.first_name.help_text }}
+            {{ form.first_name.errors }}
+        </div>
+
+        <div class="form-field">
+            {{ form.last_name.label_tag }}
+            {{ form.last_name }}
+            {{ form.last_name.help_text }}
+            {{ form.last_name.errors }}
+        </div>
+
+        <div class="form-field">
+            {{ form.email.label_tag }}
+            {{ form.email }}
+            {{ form.email.help_text }}
+            {{ form.email.errors }}
+        </div>
+
+        <div class="form-field">
+            {{ form.password1.label_tag }}
+            {{ form.password1 }}
+            {{ form.password1.help_text }}
+            {{ form.password1.errors }}
+        </div>
+
+        <div class="form-field">
+            {{ form.password2.label_tag }}
+            {{ form.password2 }}
+            {{ form.password2.help_text }}
+            {{ form.password2.errors }}
+        </div>
+    </form>
+</section>
+
+<div class="signup-actions">
+    <a href="{% url 'authentication:homepage' %}">
+        Retourner
+    </a>
+
+    <button type="submit" form="signup-form">
         S'inscrire
     </button>
-</form>
-
-<a href="{% url 'authentication:homepage' %}">Retourner</a>
+</div>
 
 {% endblock content %}
 
