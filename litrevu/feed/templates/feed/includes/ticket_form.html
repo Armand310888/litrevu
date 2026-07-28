@@ -19,6 +19,15 @@
         {{ form.description.errors }}
     </div>
 
+    {% if ticket.image %}
+    <div class="ticket-image">
+        <img
+            src="{{ ticket.image.url }}"
+            alt="Image associée à {{ ticket.title }}"
+        >
+    </div>
+    {% endif %}
+
     <div class="form-field">
         {{ form.image.label_tag }}
         {{ form.image }}

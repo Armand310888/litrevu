@@ -1,5 +1,5 @@
 from django.conf import settings
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 
 from feed.forms import TicketForm
@@ -36,3 +36,31 @@ def ticket_new(request):
     )
 
 
+@login_required
+def ticket_update(request, id):
+    ticket = get_object_or_404(
+        Ticket,
+        id=id,
+        user=request.user,
+    )
+    form = TicketForm(instance=ticket)
+
+    if request.method == 'POST':
+        form = TicketForm(
+            request.POST,
+            request.FILES,
+            instance=ticket
+        )
+        if form.is_valid():
+            form.save()
+
+            return redirect(settings.LOGIN_REDIRECT_URL)
+
+    return render(
+        request,
+        'feed/ticket_update.html',
+        {
+            'form': form,
+            'ticket': ticket,
+        }
+    )
