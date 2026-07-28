@@ -6,5 +6,6 @@ from . import views
 app_name = 'feed'
 
 urlpatterns = [
-    path('', views.feed, name='feed')
+    path('feed/', views.feed, name='feed'),
+    path('tickets/new/', views.ticket_new, name='ticket-new'),
 ]

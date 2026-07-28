@@ -129,3 +129,7 @@ LOGIN_REDIRECT_URL = 'feed:feed'
 LOGOUT_REDIRECT_URL = 'authentication:homepage'
 
 LOGIN_URL = 'authentication:homepage'
+
+MEDIA_URL = "/media/"
+
+MEDIA_ROOT = BASE_DIR / "media"

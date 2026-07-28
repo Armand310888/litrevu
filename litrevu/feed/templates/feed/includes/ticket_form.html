@@ -1,0 +1,32 @@
+<form 
+    id="ticket-form" 
+    action="" 
+    method="post" 
+    enctype="multipart/form-data"
+>
+    {% csrf_token %}
+    <div class="form-field">
+        {{ form.title.label_tag }}
+        {{ form.title }}
+        {{ form.title.help_text }}
+        {{ form.title.errors }}
+    </div>
+
+    <div class="form-field">
+        {{ form.description.label_tag }}
+        {{ form.description }}
+        {{ form.description.help_text }}
+        {{ form.description.errors }}
+    </div>
+
+    <div class="form-field">
+        {{ form.image.label_tag }}
+        {{ form.image }}
+        {{ form.image.help_text }}
+        {{ form.image.errors }}
+    </div>
+
+    <button type="submit" form="ticket-form">
+        Envoyer
+    </button>
+</form>
