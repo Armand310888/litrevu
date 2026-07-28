@@ -64,3 +64,15 @@ def ticket_update(request, id):
             'ticket': ticket,
         }
     )
+
+
+@login_required
+def posts(request):
+    user_tickets = Ticket.objects.filter(
+        user=request.user).order_by('-time_created')
+
+    return render(
+        request,
+        'feed/posts.html',
+        {'user_tickets': user_tickets}
+    )

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Vos posts</h2>
+
+{% for ticket in user_tickets %}
+    {% include "feed/includes/ticket_card.html" with display_mode="standalone" %}
+{% endfor %}
+
+{% endblock content %}

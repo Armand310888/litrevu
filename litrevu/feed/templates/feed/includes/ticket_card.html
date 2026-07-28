@@ -1,0 +1,31 @@
+<article>
+    <h3>
+        {% if display_mode == "standalone" %}
+            Vous avez publié un ticket
+        {% else %}
+            Ticket - 
+            {% if user == ticket.user %}
+                Vous
+            {% else %}
+                {{ ticket.user }}
+            {% endif %}
+        {% endif %}
+    </h3>
+
+    <h4>{{ ticket.title }}</h4>
+
+    <p>{{ ticket.time_created|date:"H:i, d F Y " }}</p>
+
+    {% if ticket.image %}
+        <img src="{{ ticket.image.url }}" alt="Couverture de {{ ticket.title }}">
+    {% endif %}
+
+    <p>{{ ticket.description }}</p>
+
+    {% if display_mode == "standalone" %}
+        <a href="{% url 'feed:ticket-update' ticket.id %}">Modifier</a>
+    
+        <button type="submit">Supprimer</button>
+    {% endif %}
+
+</article>
