@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Créer une critique</h2>
+
+{% if ticket %}
+    <h3>Vous êtes en train de poster en réponse à</h3>
+
+    {% include "feed/includes/ticket_card.html" with display_mode="embedded" %}
+
+{% endif %}
+
+
+{% include "feed/includes/review_form.html" %}
+
+{% endblock content %}

@@ -1,0 +1,32 @@
+<form
+    id="review_form"
+    method="post"
+>
+    {% csrf_token %}
+
+    <div class="form-field">
+        {{ form.headline.label_tag }}
+        {{ form.headline }}
+        {{ form.headline.help_text }}
+        {{ form.headline.errors }}
+    </div>
+
+    <div class="form-field">
+        {{ form.rating.label_tag }}
+        {{ form.rating }}
+        {{ form.rating.help_text }}
+        {{ form.rating.errors }}
+    </div>
+
+    <div class="form-field">
+        {{ form.body.label_tag }}
+        {{ form.body }}
+        {{ form.body.help_text }}
+        {{ form.body.errors }}
+    </div>
+
+    <button type="submit">
+        Envoyer
+    </button>
+
+</form>

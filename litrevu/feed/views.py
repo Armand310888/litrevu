@@ -2,7 +2,7 @@ from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 
-from feed.forms import TicketForm
+from feed.forms import TicketForm, ReviewForm
 from feed.models import Ticket
 
 # Create your views here.
@@ -60,6 +60,36 @@ def ticket_update(request, id):
     return render(
         request,
         'feed/ticket_update.html',
+        {
+            'form': form,
+            'ticket': ticket,
+        }
+    )
+
+
+@login_required
+def review_from_ticket(request, id):
+    ticket = get_object_or_404(
+        Ticket,
+        id=id,
+    )
+
+    form = ReviewForm()
+
+    if request.method == 'POST':
+        form = ReviewForm(request.POST)
+
+        if form.is_valid():
+            review = form.save(commit=False)
+            review.user = request.user
+            review.ticket = ticket
+            review.save()
+
+            return redirect(settings.LOGIN_REDIRECT_URL)
+
+    return render(
+        request,
+        'feed/review_new.html',
         {
             'form': form,
             'ticket': ticket,
