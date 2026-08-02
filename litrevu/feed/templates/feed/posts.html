@@ -4,8 +4,11 @@
 {% block content %}
 <h2>Vos posts</h2>
 
+<div class="posts-container">
+
 {% for ticket in user_tickets %}
     {% include "feed/includes/ticket_card.html" with display_mode="standalone" %}
 {% endfor %}
 
+</div>
 {% endblock content %}

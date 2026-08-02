@@ -12,6 +12,7 @@ from feed.models import Ticket
 def feed(request):
     return render(request, 'feed/feed.html')
 
+
 @login_required
 def ticket_new(request):
     form = TicketForm()

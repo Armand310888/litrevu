@@ -1,0 +1,45 @@
+.ticket-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto;
+    border: 1px solid black;
+    width: 100%;
+    max-width: 56rem;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.ticket-card__title {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.ticket-card__date {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+}
+
+.ticket-card__book-title {
+    grid-column: 1/2;
+    grid-row: 2;
+}
+
+.ticket-card__image {
+    grid-column: 1;
+    grid-row: 3;
+    width: 15rem;
+    max-width: 100%;
+    height: auto;
+}
+
+.ticket-card__description {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.ticket-card__actions {
+    grid-column: 2;
+    grid-row: 4;
+    justify-self: end;
+}

@@ -5,7 +5,7 @@
         <nav>
             <ul>
                 <li><a href="{% url 'feed:feed' %}">Flux</a></li>
-                <li><a href="#">Posts</a></li>
+                <li><a href="{% url 'feed:posts' %}">Posts</a></li>
                 <li><a href="#">Abonnements</a></li>
                 <li>
                     <form method="post" action="{% url 'authentication:logout' %}">
