@@ -91,7 +91,7 @@ def review_new(request):
             review.ticket = ticket
             review.save()
 
-        return redirect(settings.LOGIN_REDIRECT_URL)
+            return redirect(settings.LOGIN_REDIRECT_URL)
 
     return render(
         request,
