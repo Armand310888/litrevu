@@ -1,0 +1,31 @@
+.main-container {
+    margin: 3rem;
+}
+
+.ticket-container,
+.review-container {
+   border: 1px solid black;
+   padding: 0rem 1rem 2rem 1rem;
+   display: flex;
+   flex-direction: column;
+}
+
+.ticket-container {
+    border-bottom: none;
+}
+
+.card-container {
+    align-self: center;
+    width: 100%;
+    max-width: 56rem;
+    margin: 0rem 2rem;
+}
+
+.review-container button {
+    margin-top: 1rem;
+}
+
+#id_rating {
+    display: flex;
+    gap: 2rem;
+}

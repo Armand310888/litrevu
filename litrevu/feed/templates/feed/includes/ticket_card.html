@@ -15,12 +15,14 @@
     <h4 class="ticket-card__book-title">{{ ticket.title }}</h4>
 
     <p class="ticket-card__date">{{ ticket.time_created|date:"H:i, d F Y " }}</p>
+    
+    <div class="ticket-card__body">
+        {% if ticket.image %}
+            <img class="ticket-card__image" src="{{ ticket.image.url }}" alt="Couverture de {{ ticket.title }}">
+        {% endif %}
 
-    {% if ticket.image %}
-        <img class="ticket-card__image" src="{{ ticket.image.url }}" alt="Couverture de {{ ticket.title }}">
-    {% endif %}
-
-    <p class="ticket-card__description">{{ ticket.description }}</p>
+        <p class="ticket-card__description">{{ ticket.description }}</p>
+    </div>
 
     {% if display_mode == "standalone" %}
         <div class="ticket-card__actions">
