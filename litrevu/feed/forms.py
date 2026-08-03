@@ -10,6 +10,13 @@ class TicketForm(forms.ModelForm):
 
 
 class ReviewForm(forms.ModelForm):
+    rating = forms.TypedChoiceField(
+        choices=Review.RATING_CHOICES,
+        coerce=int,
+        widget=forms.RadioSelect,
+        required=True,
+    )
+
     class Meta:
         model = Review
         fields = ('headline', 'rating', 'body')
