@@ -1,32 +1,20 @@
-<form
-    id="review_form"
-    method="post"
->
-    {% csrf_token %}
+<div class="form-field">
+    {{ review_form.headline.label_tag }}
+    {{ review_form.headline }}
+    {{ review_form.headline.help_text }}
+    {{ review_form.headline.errors }}
+</div>
 
-    <div class="form-field">
-        {{ form.headline.label_tag }}
-        {{ form.headline }}
-        {{ form.headline.help_text }}
-        {{ form.headline.errors }}
-    </div>
+<div class="form-field">
+    {{ review_form.rating.label_tag }}
+    {{ review_form.rating }}
+    {{ review_form.rating.help_text }}
+    {{ review_form.rating.errors }}
+</div>
 
-    <div class="form-field">
-        {{ form.rating.label_tag }}
-        {{ form.rating }}
-        {{ form.rating.help_text }}
-        {{ form.rating.errors }}
-    </div>
-
-    <div class="form-field">
-        {{ form.body.label_tag }}
-        {{ form.body }}
-        {{ form.body.help_text }}
-        {{ form.body.errors }}
-    </div>
-
-    <button type="submit">
-        Envoyer
-    </button>
-
-</form>
+<div class="form-field">
+    {{ review_form.body.label_tag }}
+    {{ review_form.body }}
+    {{ review_form.body.help_text }}
+    {{ review_form.body.errors }}
+</div>

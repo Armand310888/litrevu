@@ -15,16 +15,16 @@ def feed(request):
 
 @login_required
 def ticket_new(request):
-    form = TicketForm()
+    ticket_form = TicketForm()
 
     if request.method == 'POST':
-        form = TicketForm(
+        ticket_form = TicketForm(
             request.POST,
             request.FILES,
         )
 
-        if form.is_valid():
-            ticket = form.save(commit=False)
+        if ticket_form.is_valid():
+            ticket = ticket_form.save(commit=False)
             ticket.user = request.user
             ticket.save()
 
@@ -33,7 +33,7 @@ def ticket_new(request):
     return render(
         request,
         'feed/ticket_new.html',
-        {'form': form}
+        {'ticket_form': ticket_form}
     )
 
 
@@ -44,16 +44,16 @@ def ticket_update(request, id):
         id=id,
         user=request.user,
     )
-    form = TicketForm(instance=ticket)
+    ticket_form = TicketForm(instance=ticket)
 
     if request.method == 'POST':
-        form = TicketForm(
+        ticket_form = TicketForm(
             request.POST,
             request.FILES,
             instance=ticket
         )
-        if form.is_valid():
-            form.save()
+        if ticket_form.is_valid():
+            ticket_form.save()
 
             return redirect(settings.LOGIN_REDIRECT_URL)
 
@@ -61,8 +61,44 @@ def ticket_update(request, id):
         request,
         'feed/ticket_update.html',
         {
-            'form': form,
+            'ticket_form': ticket_form,
             'ticket': ticket,
+        }
+    )
+
+
+@login_required
+def review_new(request):
+    ticket_form = TicketForm()
+    review_form = ReviewForm()
+
+    if request.method == 'POST':
+        ticket_form = TicketForm(
+            request.POST,
+            request.FILES
+        )
+        review_form = ReviewForm(
+            request.POST
+        )
+
+        if ticket_form.is_valid() and review_form.is_valid():
+            ticket = ticket_form.save(commit=False)
+            ticket.user = request.user
+            ticket.save()
+
+            review = review_form.save(commit=False)
+            review.user = request.user
+            review.ticket = ticket
+            review.save()
+
+        return redirect(settings.LOGIN_REDIRECT_URL)
+
+    return render(
+        request,
+        'feed/review_new.html',
+        {
+            'ticket_form': ticket_form,
+            'review_form': review_form,
         }
     )
 
@@ -74,13 +110,13 @@ def review_from_ticket(request, id):
         id=id,
     )
 
-    form = ReviewForm()
+    review_form = ReviewForm()
 
     if request.method == 'POST':
-        form = ReviewForm(request.POST)
+        review_form = ReviewForm(request.POST)
 
-        if form.is_valid():
-            review = form.save(commit=False)
+        if review_form.is_valid():
+            review = review_form.save(commit=False)
             review.user = request.user
             review.ticket = ticket
             review.save()
@@ -91,7 +127,7 @@ def review_from_ticket(request, id):
         request,
         'feed/review_new.html',
         {
-            'form': form,
+            'review_form': review_form,
             'ticket': ticket,
         }
     )
