@@ -23,6 +23,8 @@
 
 .review-container button {
     margin-top: 1rem;
+    align-self: flex-end;
+    width: auto;
 }
 
 #id_rating {
