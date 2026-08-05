@@ -32,7 +32,7 @@ def ticket_new(request):
 
     return render(
         request,
-        'feed/ticket_new.html',
+        'feed/ticket.html',
         {'ticket_form': ticket_form}
     )
 
@@ -59,7 +59,7 @@ def ticket_update(request, id):
 
     return render(
         request,
-        'feed/ticket_update.html',
+        'feed/ticket.html',
         {
             'ticket_form': ticket_form,
             'ticket': ticket,
@@ -95,7 +95,7 @@ def review_new(request):
 
     return render(
         request,
-        'feed/review_new.html',
+        'feed/review.html',
         {
             'ticket_form': ticket_form,
             'review_form': review_form,
@@ -125,7 +125,7 @@ def review_from_ticket(request, id):
 
     return render(
         request,
-        'feed/review_new.html',
+        'feed/review.html',
         {
             'review_form': review_form,
             'ticket': ticket,
@@ -134,8 +134,37 @@ def review_from_ticket(request, id):
 
 
 @login_required
-def review_update(request):
-    pass
+def review_update(request, id):
+    review = get_object_or_404(
+        Review,
+        id=id,
+        user=request.user
+    )
+
+    review_form = ReviewForm(instance=review)
+
+    if request.method == 'POST':
+        review_form = ReviewForm(
+            request.POST,
+            instance=review
+        )
+
+        if review_form.is_valid():
+            review_form.save()
+
+            return redirect(settings.LOGIN_REDIRECT_URL)
+
+    return render(
+        request,
+        'feed/review.html',
+        {
+            'review_form': review_form,
+            'review': review,
+            'ticket': review.ticket,
+        }
+    )
+
+
 
 
 @login_required

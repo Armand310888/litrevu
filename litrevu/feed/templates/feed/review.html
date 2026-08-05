@@ -2,7 +2,12 @@
 {% load static %}
 
 {% block content %}
-<h2>Créer une critique</h2>
+
+{% if review %}
+    <h2>Modifier votre critique</h2>
+{% else %}
+    <h2>Créer une critique</h2>
+{% endif %}
 
 <div class="main-container">
 
