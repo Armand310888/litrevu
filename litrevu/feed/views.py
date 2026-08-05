@@ -165,7 +165,39 @@ def review_update(request, id):
     )
 
 
+@login_required
+def post_delete(request, post_type, id):
+    if post_type == 'ticket':
+        model = Ticket
 
+    elif post_type == 'review':
+        model = Review
+
+    post = get_object_or_404(
+        model,
+        id=id,
+        user=request.user,
+    )
+
+    if post_type == 'ticket':
+        model_title = post.title
+
+    elif post_type == 'review':
+        model_title = post.headline
+
+    if request.method == 'POST':
+        post.delete()
+
+        return redirect(settings.LOGIN_REDIRECT_URL)
+
+    return render(
+        request,
+        'feed/delete.html',
+        {
+            'post': post,
+            'model_title': model_title,
+        }
+    )
 
 @login_required
 def posts(request):

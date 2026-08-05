@@ -27,8 +27,10 @@
     {% if display_mode == "standalone" %}
         <div class="post-card__actions">
             <a href="{% url 'feed:ticket-update' ticket.id %}">Modifier</a>
-        
-            <button type="submit">Supprimer</button>
+            
+            <a href="{% url 'feed:ticket-delete' ticket.id %}">
+                Supprimer
+            </a>
         </div>
     {% endif %}
 

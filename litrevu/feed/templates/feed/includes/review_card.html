@@ -11,7 +11,10 @@
     <div class="post-card__actions">
         <a href="{% url 'feed:review-update' review.id %}">Modifier</a>
         
-        <button type="submit">Supprimer</button>
+        <a href="{% url 'feed:review-delete' review.id %}">
+            Supprimer
+        </a>
+
     </div>
 
 </article>
