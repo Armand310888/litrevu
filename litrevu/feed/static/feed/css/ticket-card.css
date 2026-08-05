@@ -1,7 +1,6 @@
-.ticket-card {
+.post-card {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto auto auto;
     border: 1px solid black;
     width: 100%;
     max-width: 56rem;
@@ -9,12 +8,20 @@
     box-sizing: border-box;
 }
 
-.ticket-card__title {
+.ticket-card {
+    grid-template-rows: auto auto auto auto;
+}
+
+.review-card {
+    grid-template-rows: auto auto auto auto auto;
+}
+
+.post-card__title {
     grid-column: 1;
     grid-row: 1;
 }
 
-.ticket-card__date {
+.post-card__date {
     grid-column: 2;
     grid-row: 1;
     justify-self: end;
@@ -47,8 +54,24 @@
     margin: 0;
 }
 
-.ticket-card__actions {
+.post-card__actions {
     grid-column: 2;
-    grid-row: 4;
+    grid-row: -2/-1;
     justify-self: end;
+    margin-top: 1rem;
+}
+
+.review-card__headline {
+    grid-column: 1/-1;
+    grid-row: 2
+}
+
+.review-card__body {
+    grid-column: 1/-1;
+    grid-row: 3
+}
+
+.review-card__ticket {
+    grid-column: 1/-1;
+    grid-row: 4
 }

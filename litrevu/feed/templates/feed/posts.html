@@ -6,8 +6,13 @@
 
 <div class="posts-container">
 
-{% for ticket in user_tickets %}
-    {% include "feed/includes/ticket_card.html" with display_mode="standalone" %}
+{% for post in user_posts %}
+    {% if post.content_type == "ticket" %}
+        {% include "feed/includes/ticket_card.html" with ticket=post display_mode="standalone" %}
+    
+    {% elif post.content_type == "review" %}
+        {% include "feed/includes/review_card.html" with review=post %}
+    {% endif %}
 {% endfor %}
 
 </div>

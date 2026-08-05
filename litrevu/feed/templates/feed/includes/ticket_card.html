@@ -1,5 +1,5 @@
-<article class="ticket-card ticket-card--{{ display_mode }}">
-    <h3 class="ticket-card__title">
+<article class="post-card ticket-card ticket-card--{{ display_mode }}">
+    <h3 class="post-card__title">
         {% if display_mode == "standalone" %}
             Vous avez publié un ticket
         {% else %}
@@ -14,7 +14,7 @@
 
     <h4 class="ticket-card__book-title">{{ ticket.title }}</h4>
 
-    <p class="ticket-card__date">{{ ticket.time_created|date:"H:i, d F Y " }}</p>
+    <p class="post-card__date">{{ ticket.time_created|date:"H:i, d F Y " }}</p>
     
     <div class="ticket-card__body">
         {% if ticket.image %}
@@ -25,7 +25,7 @@
     </div>
 
     {% if display_mode == "standalone" %}
-        <div class="ticket-card__actions">
+        <div class="post-card__actions">
             <a href="{% url 'feed:ticket-update' ticket.id %}">Modifier</a>
         
             <button type="submit">Supprimer</button>

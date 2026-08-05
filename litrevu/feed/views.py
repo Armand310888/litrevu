@@ -3,7 +3,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 
 from feed.forms import TicketForm, ReviewForm
-from feed.models import Ticket
+from feed.models import Ticket, Review
 
 # Create your views here.
 
@@ -134,12 +134,31 @@ def review_from_ticket(request, id):
 
 
 @login_required
+def review_update(request):
+    pass
+
+
+@login_required
 def posts(request):
     user_tickets = Ticket.objects.filter(
-        user=request.user).order_by('-time_created')
+        user=request.user)
+
+    for ticket in user_tickets:
+        ticket.content_type = "ticket"
+
+    user_reviews = Review.objects.filter(user=request.user)
+    for review in user_reviews:
+        review.content_type = "review"
+
+    user_posts = list(user_tickets) + list(user_reviews)
+
+    user_posts.sort(
+        key=lambda post: post.time_created,
+        reverse=True
+    )
 
     return render(
         request,
         'feed/posts.html',
-        {'user_tickets': user_tickets}
+        {'user_posts': user_posts}
     )
