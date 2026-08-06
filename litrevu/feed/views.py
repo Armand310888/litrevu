@@ -2,7 +2,7 @@ from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 
-from feed.forms import TicketForm, ReviewForm
+from feed.forms import TicketForm, ReviewForm, FollowUserForm
 from feed.models import Ticket, Review
 
 # Create your views here.
@@ -224,3 +224,14 @@ def posts(request):
         'feed/posts.html',
         {'user_posts': user_posts}
     )
+
+
+@login_required
+def follow_user(request):
+    form = FollowUserForm(current_user=request.user)
+
+    if request.method == 'POST':
+        form = FollowUserForm(
+            request.POST,
+            current_user=request.user,
+        )
