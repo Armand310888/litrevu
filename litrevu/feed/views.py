@@ -81,7 +81,7 @@ def review_new(request):
             request.POST
         )
 
-        if ticket_form.is_valid() and review_form.is_valid():
+        if all([ticket_form.is_valid(), review_form.is_valid()]):
             ticket = ticket_form.save(commit=False)
             ticket.user = request.user
             ticket.save()
@@ -198,6 +198,7 @@ def post_delete(request, post_type, id):
             'model_title': model_title,
         }
     )
+
 
 @login_required
 def posts(request):
