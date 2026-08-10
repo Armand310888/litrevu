@@ -1,7 +1,7 @@
 from django import forms
 from django.contrib.auth import get_user_model
 
-from feed.models import Ticket, Review
+from feed.models import Ticket, Review, UserFollows
 
 User = get_user_model()
 
@@ -57,7 +57,14 @@ class FollowUserForm(forms.Form):
             )
 
         # 4. Vérifier que l'abonnement n'existe pas déjà
-        # 5. Retourner la valeur nettoyée
+        if UserFollows.objects.filter(
+            user=self.current_user,
+            followed_user=followed_user,
+        ).exists():
+            raise forms.ValidationError(
+                "Vous êtes déjà abonné à cet utilisateur."
+            )
 
+        # 5. Retourner la valeur nettoyée
         return followed_user
     

@@ -15,4 +15,5 @@ urlpatterns = [
     path('review/new/', views.review_new, name='review-new'),
     path('review/<int:id>/update/', views.review_update, name='review-update'),
     path('review/<int:id>/delete/', views.post_delete, {'post_type': 'review'}, name='review-delete'),
+    path('subscriptions/', views.follow_user, name='subscriptions')
 ]

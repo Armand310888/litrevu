@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h2>Suivre d'autres utilisateurs</h2>
+
+<form
+    method="post" 
+>
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Envoyer
+    </button>
+
+</form>
+
+<h2>Abonnements</h2>
+
+{% for follow in following %}
+    <p>{{ follow.followed_user.username }}</p>
+{% empty %}
+    <p>Vous ne suivez encore aucun utilisateur.</p>
+{% endfor %}    
+
+<h2>Abonnés</h2>
+
+{% for follow in followers %}
+    <p>{{ follow.user.username }}</p>
+{% empty %}
+    <p>Vous n'êtes suivi par aucun utilisateur pour le moment.</p>
+{% endfor %}
+
+{% endblock %}

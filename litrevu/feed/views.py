@@ -1,9 +1,10 @@
 from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 
 from feed.forms import TicketForm, ReviewForm, FollowUserForm
-from feed.models import Ticket, Review
+from feed.models import Ticket, Review, UserFollows
 
 # Create your views here.
 
@@ -228,10 +229,39 @@ def posts(request):
 
 @login_required
 def follow_user(request):
-    form = FollowUserForm(current_user=request.user)
+    current_user = request.user
+    following = UserFollows.objects.filter(user=current_user)
+    followers = UserFollows.objects.filter(followed_user=current_user)
+
+    form = FollowUserForm(current_user=current_user)
 
     if request.method == 'POST':
         form = FollowUserForm(
             request.POST,
-            current_user=request.user,
+            current_user=current_user,
         )
+
+        if form.is_valid():
+            followed_user = form.cleaned_data["username"]
+
+            UserFollows.objects.create(
+                user=request.user,
+                followed_user=followed_user,
+            )
+
+            messages.success(
+                request,
+                f"Vous êtes mainetnant abonné à {followed_user.username}"
+            )
+
+            return redirect(settings.LOGIN_REDIRECT_URL)
+
+    return render(
+        request,
+        "feed/subscriptions.html",
+        {
+            'form': form,
+            'followers': followers,
+            'following': following,
+        },
+    )
