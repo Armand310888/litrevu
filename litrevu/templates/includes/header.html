@@ -1,9 +1,9 @@
-<header>
-    <h1>LITRevu</h1>
+<header class="site-header">
+    <h1 class="site-header__title">LITRevu</h1>
 
     {% if user.is_authenticated %}
-        <nav>
-            <ul>
+        <nav class="site-header__nav">
+            <ul class="site-header__nav-list">
                 <li><a href="{% url 'feed:feed' %}">Flux</a></li>
                 <li><a href="{% url 'feed:posts' %}">Posts</a></li>
                 <li><a href="{% url 'feed:subscriptions' %}">Abonnements</a></li>

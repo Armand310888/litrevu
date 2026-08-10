@@ -1,6 +1,17 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'feed/css/review-form-page.css' %}">
+<link rel="stylesheet" href="{% static 'feed/css/post-cards.css' %}">
+{% endblock %}
+
+{% block main_class %}review-form-page{% endblock %}
+
+{% block title %}
+Revues - LITRevu
+{% endblock title %}
+
 {% block content %}
 
 {% if review %}
@@ -9,62 +20,57 @@
     <h2>Créer une critique</h2>
 {% endif %}
 
-<div class="main-container">
+{% if ticket %}
+    <section class="review-form-page__ticket">  
+        <h3>Vous êtes en train de poster en réponse à</h3>
 
-    {% if ticket %}
-
-        <div class="ticket-container">  
-            <h3>Vous êtes en train de poster en réponse à</h3>
-
-            <div class="card-container">
-                {% include "feed/includes/ticket_card.html" with display_mode="embedded" %}
-            </div>        
-        </div>
+        <div class="review-form-page__card">
+            {% include "feed/includes/ticket_card.html" with display_mode="embedded" %}
+        </div>        
+    </section>
+    
+    <section class="review-form-page__review">
+        <h3>Critique</h3>
         
-        <div class="review-container">
-            <h3>Critique</h3>
-            
-            <form
-                method="post" 
-            >
-                {% csrf_token %}
-
-                {% include "feed/includes/review_form.html" %}
-
-                <button type="submit">
-                    Envoyer
-                </button>
-            </form>
-        </div>  
-
-    {% else %}
-  
         <form
-            method="post" 
-            enctype="multipart/form-data"
+            method="post"
+            class="review-form-page__form" 
         >
             {% csrf_token %}
 
-            <div class="ticket-container">
-                <h3>Livre/Article</h3>
+            {% include "feed/includes/review_form.html" %}
 
-                {% include "feed/includes/ticket_form.html" %}
-            </div>
-
-            <div class="review-container">
-                <h3>Critique</h3>
-
-                {% include "feed/includes/review_form.html" %}
-
-                <button type="submit">
-                    Envoyer
-                </button>
-            </div>
-            
+            <button type="submit" class="review-form-page__submit">
+                Envoyer
+            </button>
         </form>
+    </section>  
 
-    {% endif %}
+{% else %}
+    <form
+        method="post" 
+        enctype="multipart/form-data"
+        class="review-form-page__form"
+    >
+        {% csrf_token %}
 
-</div>
+        <section class="review-form-page__ticket">
+            <h3>Livre/Article</h3>
+
+            {% include "feed/includes/ticket_form.html" %}
+        </section>
+
+        <section class="review-form-page__review">
+            <h3>Critique</h3>
+
+            {% include "feed/includes/review_form.html" %}
+
+            <button type="submit" class="review-form-page__submit">
+                Envoyer
+            </button>
+        </section>
+        
+    </form>
+{% endif %}
 
 {% endblock content %}

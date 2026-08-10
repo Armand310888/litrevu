@@ -1,36 +1,56 @@
 {% extends "base.html" %}
 {% load static %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'feed/css/subscriptions-page.css' %}">
+{% endblock %}
+
+{% block main_class %}subscriptions-page{% endblock %}
+
+{% block title %}
+Abonnements - LITRevu
+{% endblock title %}
+
 {% block content %}
-<h2>Suivre d'autres utilisateurs</h2>
+<section class="subscriptions-page__follow">
+    <h2>Suivre d'autres utilisateurs</h2>
 
-<form
-    method="post" 
->
-    {% csrf_token %}
+    <form
+        method="post" 
+    >
+        {% csrf_token %}
 
-    {{ form.as_p }}
+        <div class="form">
+            <div class="form-field">
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
 
-    <button type="submit">
-        Envoyer
-    </button>
+            <button type="submit">
+            Envoyer
+            </button>
+        </div>
+    </form>
+</section>
 
-</form>
+<section class="subscriptions-page__following">
+    <h2>Abonnements</h2>
 
-<h2>Abonnements</h2>
+    {% for follow in following %}
+        <p>{{ follow.followed_user.username }}</p>
+    {% empty %}
+        <p>Vous ne suivez encore aucun utilisateur.</p>
+    {% endfor %}
+</section>    
 
-{% for follow in following %}
-    <p>{{ follow.followed_user.username }}</p>
-{% empty %}
-    <p>Vous ne suivez encore aucun utilisateur.</p>
-{% endfor %}    
+<section class="subscriptions-page__followers">
+    <h2>Abonnés</h2>
 
-<h2>Abonnés</h2>
-
-{% for follow in followers %}
-    <p>{{ follow.user.username }}</p>
-{% empty %}
-    <p>Vous n'êtes suivi par aucun utilisateur pour le moment.</p>
-{% endfor %}
-
+    {% for follow in followers %}
+        <p>{{ follow.user.username }}</p>
+    {% empty %}
+        <p>Vous n'êtes suivi par aucun utilisateur pour le moment.</p>
+    {% endfor %}
+</section>    
 {% endblock %}

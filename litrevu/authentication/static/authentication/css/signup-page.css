@@ -1,23 +1,17 @@
-main.signup-page {
+.signup-page {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2rem;
 }
 
-#signup-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.signup-form,
-.signup-actions {
+.signup-page__form,
+.signup-page__actions {
     width: 100%;
     max-width: 35rem;
 }
 
-.signup-actions {
+.signup-page__actions {
     display: flex;
     justify-content: space-between;
 }

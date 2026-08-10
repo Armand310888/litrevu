@@ -9,9 +9,6 @@
     <link rel="stylesheet" href="{% static 'css/base.css' %}">
     <link rel="stylesheet" href="{% static 'css/header.css' %}">
     <link rel="stylesheet" href="{% static 'css/forms.css' %}">
-    <link rel="stylesheet" href="{% static 'feed/css/posts.css' %}">
-    <link rel="stylesheet" href="{% static 'feed/css/review.css' %}">
-    <link rel="stylesheet" href="{% static 'feed/css/subscriptions.css' %}"
 
     {% block extra_css %}
     {% endblock %}
@@ -21,10 +18,10 @@
 </head>
 
 <body>
-    <div class="page-container">
+    <div class="site-layout">
         {% include "includes/header.html" %}
 
-        <main class="{% block main_class %}{% endblock %}">
+        <main class="site-main {% block main_class %}{% endblock %}">
             {% block content %}
             {% endblock content %}
         </main>

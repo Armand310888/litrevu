@@ -14,14 +14,12 @@
     </div>
 
     {% if ticket.image %}
-    <div class="ticket-image">
-        <img
-            src="{{ ticket.image.url }}"
-            alt="Image associée à {{ ticket.title }}"
-        >
-    </div>
-    {% endif %}
+    <img
+        src="{{ ticket.image.url }}"
+        alt="Image associée à {{ ticket.title }}"
+    >
 
+    {% endif %}
     <div class="form-field">
         {{ ticket_form.image.label_tag }}
         {{ ticket_form.image }}

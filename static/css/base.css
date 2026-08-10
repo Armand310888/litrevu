@@ -2,7 +2,7 @@ body {
     margin: 0;
 }
 
-.page-container {
+.site-layout {
     width: 100%;
     max-width: 90rem;
     margin-inline: auto;
@@ -10,15 +10,11 @@ body {
     box-sizing: border-box;
 }
 
-main {
-    border: 1px solid black;
+.site-main {
     margin-top: 1rem;
-    padding-bottom: 2rem;
-    padding-left: 4rem;
-    padding-right: 4rem;
+    padding: 0 4rem 2rem;
+
+    border: 1px solid black;
 }
 
-main h2 {
-    text-align: center;
-}
 

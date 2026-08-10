@@ -1,0 +1,10 @@
+.ticket-form-page__form {
+    display: flex;
+    flex-direction: column;
+}
+
+.ticket-form-page__submit {
+    margin-top: 1rem;
+    align-self: flex-end;
+    width: auto;
+}

@@ -2,31 +2,45 @@
 {% load static %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'authentication/css/homepage.css' %}">
+<link rel="stylesheet" href="{% static 'authentication/css/homepage-page.css' %}">
 {% endblock %}
 
-{% block main_class %}homepage{% endblock %}
+{% block main_class %}homepage-page{% endblock %}
 
 {% block title %}
 Accueil - LITRevu
 {% endblock title %}
 
 {% block content %}
-<section class="homepage-login">
+<section class="homepage-page__login">
     <h2>Connectez-vous</h2>
 
     <form method="post">
         {% csrf_token %}
 
-        {{ form.as_p }}
+        <div class="form">
+            {{ form.non_field_errors }}
 
-        <button type="submit">
-            Se connecter
-        </button>
+            <div class="form-field">
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+            <div class="form-field">
+                {{ form.password.label_tag }}
+                {{ form.password }}
+                {{ form.password.errors }}
+            </div>
+
+            <button type="submit">
+                Se connecter
+            </button>
+        </div>
     </form>
 </section>
 
-<section class="homepage-signup">
+<section class="homepage-page__signup">
     <h2>Inscrivez-vous maintenant</h2>
     <a href="{% url 'authentication:signup' %}">S'inscrire</a>
 </section>

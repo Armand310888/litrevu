@@ -1,0 +1,30 @@
+.review-form-page__form {
+    display: flex;
+    flex-direction: column;
+}
+
+.review-form-page__ticket,
+.review-form-page__review {
+   display: flex;
+   flex-direction: column;
+   
+   border: 1px solid black;
+   padding: 0 1rem 2rem;
+}
+
+.review-form-page__ticket {
+    border-bottom: none;
+}
+
+.review-form-page__card {
+    align-self: center;
+    width: 100%;
+    max-width: 56rem;
+}
+
+.review-form-page__submit {
+    margin-top: 1rem;
+    align-self: flex-end;
+    width: auto;
+}
+

@@ -1,22 +1,22 @@
-main.homepage {
+.homepage-page {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-areas: "signup login";
 }
 
-.homepage-signup {
+.homepage-page__signup {
     grid-area: signup;
 }
 
-.homepage-login {
+.homepage-page__login {
     grid-area: login;
 }
 
-.homepage-signup,
-.homepage-login {
-    place-self: center;
-
+.homepage-page__signup,
+.homepage-page__login {
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    place-self: center;
 }
