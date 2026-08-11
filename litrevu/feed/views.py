@@ -2,6 +2,7 @@ from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from itertools import chain
 
 from feed.forms import TicketForm, ReviewForm, FollowUserForm
 from feed.models import Ticket, Review, UserFollows
@@ -203,21 +204,14 @@ def post_delete(request, post_type, id):
 
 @login_required
 def posts(request):
-    user_tickets = Ticket.objects.filter(
-        user=request.user)
-
-    for ticket in user_tickets:
-        ticket.content_type = "ticket"
+    user_tickets = Ticket.objects.filter(user=request.user)
 
     user_reviews = Review.objects.filter(user=request.user)
-    for review in user_reviews:
-        review.content_type = "review"
 
-    user_posts = list(user_tickets) + list(user_reviews)
-
-    user_posts.sort(
+    user_posts = sorted(
+        chain(user_tickets, user_reviews),
         key=lambda post: post.time_created,
-        reverse=True
+        reverse=True,
     )
 
     return render(
