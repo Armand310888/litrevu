@@ -1,14 +1,11 @@
+{% load feed_extras %}
+
 <article class="post-card ticket-card ticket-card--{{ display_mode }}">
     <h3 class="post-card__title">
         {% if display_mode == "standalone" %}
             Vous avez publié un ticket
         {% else %}
-            Ticket - 
-            {% if user == ticket.user %}
-                Vous
-            {% else %}
-                {{ ticket.user }}
-            {% endif %}
+            Ticket - {% display_poster post.user %}
         {% endif %}
     </h3>
 
