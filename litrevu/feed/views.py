@@ -3,6 +3,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from itertools import chain
+from django.db.models import Q
 
 from feed.forms import TicketForm, ReviewForm, FollowUserForm
 from feed.models import Ticket, Review, UserFollows
@@ -13,15 +14,28 @@ from feed.models import Ticket, Review, UserFollows
 @login_required
 def feed(request):
     current_user = request.user
-    following = UserFollows.objects.filter(user=current_user)
 
+    # Récupère les identifiants des utilisateurs suivis
+    following = UserFollows.objects.filter(user=current_user)
     followed_users = following.values_list('followed_user', flat=True)
 
-    followed_users_tickets = Ticket.objects.filter(user__in=followed_users)
-    followed_users_reviews = Review.objects.filter(user__in=followed_users)
+    # Récupère les tickets et reviews pertinentes pour le flux
+    feed_tickets = Ticket.objects.filter(
+        Q(user__in=followed_users)
+        | Q(user=current_user)
+    )
+    feed_reviews = Review.objects.filter(
+        Q(user__in=followed_users)
+        | Q(user=current_user)
+        | Q(ticket__user=current_user)
+    )
 
-    followed_users_posts = sorted(
-        chain(followed_users_tickets, followed_users_reviews),
+    # Fusionne les tickets et reviews et les trie par ordre antéchronologique
+    feed_posts = sorted(
+        chain(
+            feed_tickets,
+            feed_reviews,
+        ),
         key=lambda post: post.time_created,
         reverse=True,
     )
@@ -29,7 +43,7 @@ def feed(request):
     return render(
         request,
         'feed/feed.html',
-        {'followed_users_posts': followed_users_posts}
+        {'feed_posts': feed_posts}
     )
 
 
