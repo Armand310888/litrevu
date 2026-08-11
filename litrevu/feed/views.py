@@ -29,7 +29,7 @@ def ticket_new(request):
             ticket.user = request.user
             ticket.save()
 
-            return redirect(settings.LOGIN_REDIRECT_URL)
+            return redirect('feed:posts')
 
     return render(
         request,
@@ -56,7 +56,7 @@ def ticket_update(request, id):
         if ticket_form.is_valid():
             ticket_form.save()
 
-            return redirect(settings.LOGIN_REDIRECT_URL)
+            return redirect('feed:posts')
 
     return render(
         request,
@@ -92,7 +92,7 @@ def review_new(request):
             review.ticket = ticket
             review.save()
 
-            return redirect(settings.LOGIN_REDIRECT_URL)
+            return redirect('feed:posts')
 
     return render(
         request,
@@ -122,7 +122,7 @@ def review_from_ticket(request, id):
             review.ticket = ticket
             review.save()
 
-            return redirect(settings.LOGIN_REDIRECT_URL)
+            return redirect('feed:posts')
 
     return render(
         request,
@@ -153,7 +153,7 @@ def review_update(request, id):
         if review_form.is_valid():
             review_form.save()
 
-            return redirect(settings.LOGIN_REDIRECT_URL)
+            return redirect('feed:posts')
 
     return render(
         request,
@@ -189,7 +189,7 @@ def post_delete(request, post_type, id):
     if request.method == 'POST':
         post.delete()
 
-        return redirect(settings.LOGIN_REDIRECT_URL)
+        return redirect('feed:posts')
 
     return render(
         request,
@@ -251,10 +251,10 @@ def follow_user(request):
 
             messages.success(
                 request,
-                f"Vous êtes mainetnant abonné à {followed_user.username}"
+                f"Vous êtes maintenant abonné à {followed_user.username}"
             )
 
-            return redirect(settings.LOGIN_REDIRECT_URL)
+            return redirect('feed:subscriptions')
 
     return render(
         request,
