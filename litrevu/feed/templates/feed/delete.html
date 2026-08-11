@@ -8,14 +8,20 @@ Suppression - LITRevu
 {% endblock title %}
 
 {% block content %}
+    <form
+        method="post"
+        class="delete-page__form"
+    >
+        {% csrf_token %}
 
-<p>Êtes-vous sûr de vouloir supprimer cet élément: {{ model_title }} </p>
+        {% if model_title %}
+            <p>Êtes-vous sûr de vouloir supprimer cet élément : {{ model_title }}</p>
+        {% endif %}
 
-<form
-    method="post"
-    class="delete-page__form"
->
-    {% csrf_token %}
-    <button type="submit">Je confirme</button>
-</form>
+        {% if user_follow %}
+            <p>Êtes-vous sûr de vouloir vous désabonner de : {{ user_follow.followed_user.username }}</p>
+        {% endif %}
+        
+        <button type="submit">Je confirme</button>
+    </form>
 {% endblock %}

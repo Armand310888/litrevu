@@ -265,3 +265,23 @@ def follow_user(request):
             'following': following,
         },
     )
+
+
+@login_required
+def unfollow_user(request, id):
+    user_follow = get_object_or_404(
+        UserFollows,
+        id=id,
+        user=request.user
+    )
+
+    if request.method == 'POST':
+        user_follow.delete()
+
+        return redirect('feed:subscriptions')
+
+    return render(
+        request,
+        'feed/delete.html',
+        {'user_follow': user_follow}
+    )
