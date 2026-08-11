@@ -8,3 +8,8 @@
     align-self: flex-end;
     width: auto;
 }
+
+.ticket-form-page__image {
+    max-width: 15rem;
+    height: auto;
+}
