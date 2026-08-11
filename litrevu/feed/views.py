@@ -12,7 +12,25 @@ from feed.models import Ticket, Review, UserFollows
 
 @login_required
 def feed(request):
-    return render(request, 'feed/feed.html')
+    current_user = request.user
+    following = UserFollows.objects.filter(user=current_user)
+
+    followed_users = following.values_list('followed_user', flat=True)
+
+    followed_users_tickets = Ticket.objects.filter(user__in=followed_users)
+    followed_users_reviews = Review.objects.filter(user__in=followed_users)
+
+    followed_users_posts = sorted(
+        chain(followed_users_tickets, followed_users_reviews),
+        key=lambda post: post.time_created,
+        reverse=True,
+    )
+
+    return render(
+        request,
+        'feed/feed.html',
+        {'followed_users_posts': followed_users_posts}
+    )
 
 
 @login_required
