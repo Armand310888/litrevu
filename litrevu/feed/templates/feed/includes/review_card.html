@@ -5,16 +5,18 @@
     <p class="review-card__body">{{ review.body }}</p>
 
     <div class="review-card__ticket">
-        {% include 'feed/includes/ticket_card.html' with ticket=review.ticket display_mode="embedded" %}
+        {% include 'feed/includes/ticket_card.html' with ticket=review.ticket display_mode="embedded" show_review_actions=show_review_actions %}
     </div>
     
-    <div class="post-card__actions">
-        <a href="{% url 'feed:review-update' review.id %}">Modifier</a>
-        
-        <a href="{% url 'feed:review-delete' review.id %}">
-            Supprimer
-        </a>
+    {% if show_actions %}
+        <div class="post-card__actions">
+            <a href="{% url 'feed:review-update' review.id %}">Modifier</a>
+            
+            <a href="{% url 'feed:review-delete' review.id %}">
+                Supprimer
+            </a>
 
-    </div>
+        </div>
+    {% endif %}
 
 </article>

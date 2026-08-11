@@ -2,10 +2,10 @@
 
 <article class="post-card ticket-card ticket-card--{{ display_mode }}">
     <h3 class="post-card__title">
-        {% if display_mode == "standalone" %}
+        {% if user == ticket.user and display_mode == "standalone" %}
             Vous avez publié un ticket
         {% else %}
-            Ticket - {% display_poster post.user %}
+            Ticket - {% display_poster ticket.user %}
         {% endif %}
     </h3>
 
@@ -21,7 +21,7 @@
         <p class="ticket-card__description">{{ ticket.description }}</p>
     </div>
 
-    {% if display_mode == "standalone" %}
+    {% if user == ticket.user and display_mode == "standalone" and show_actions %}
         <div class="post-card__actions">
             <a href="{% url 'feed:ticket-update' ticket.id %}">Modifier</a>
             
@@ -29,6 +29,14 @@
                 Supprimer
             </a>
         </div>
+    {% endif %}
+
+    {% if user != ticket.user and not ticket|has_review_from:user and show_review_actions %}
+    <div class="post-card__actions">
+        <a href="{% url 'feed:review-from-ticket' ticket.id %}">
+            Créer une critique
+        </a>
+    </div>
     {% endif %}
 
 </article>
