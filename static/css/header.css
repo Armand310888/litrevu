@@ -1,6 +1,7 @@
 .site-header {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto auto;
     align-items: center;
 
     margin-top: 1rem;
@@ -11,18 +12,73 @@
 .site-header__title {
     grid-column: 2;
     justify-self: center;
+    margin: 0;
 }
 
 .site-header__nav {
-    grid-column: 3;
-    justify-self: end;
-    
-    margin-right: 1rem;
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: center;
+    margin-bottom: 2rem;
 }
 
 .site-header__nav-list {
     display: flex;
     gap: 1.5rem;
     list-style: none;
+}
+
+.site-header__button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 2.5rem;
+    box-sizing: border-box;
+    padding: 0 1rem;
+
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+
+    background-color: transparent;
+    color: #333;
+
+    font: inherit;
+    font-size: large;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+
+    cursor: pointer;
+}
+
+.site-header__button:hover {
+    border-color: #c62828;
+
+    background-color: #c62828;
+    color: white;
+}
+
+.site-header__button:focus-visible {
+    outline: 3px solid #333;
+    outline-offset: 2px;
+}
+
+.site-header__button:active {
+    border-color: #861919;
+
+    background-color: #861919;
+    color: white;
+}
+
+.site-header__button--active {
+    background-color: #c62828;
+    border-color: #c62828;
+    color: white;
+}
+
+.site-header__logo {
+    height: 15rem;
+    width: auto;
 }
 

@@ -1,17 +1,49 @@
+{% load static %}
+
 <header class="site-header">
-    <h1 class="site-header__title">LITRevu</h1>
+    <h1 class="site-header__title">
+        <img
+            class="site-header__logo"
+            src="{% static 'images/litrevu-logo.png' %}"
+            alt="LITRevu"
+        >
+    </h1>
 
     {% if user.is_authenticated %}
         <nav class="site-header__nav">
             <ul class="site-header__nav-list">
-                <li><a href="{% url 'feed:feed' %}">Flux</a></li>
-                <li><a href="{% url 'feed:posts' %}">Posts</a></li>
-                <li><a href="{% url 'feed:subscriptions' %}">Abonnements</a></li>
+                <li>
+                    <a 
+                        class="site-header__button {% if request.resolver_match.url_name == 'feed' %}site-header__button--active{% endif %}"
+                        href="{% url 'feed:feed' %}"
+                    >
+                        Flux
+                    </a>
+                </li>
+
+                <li>
+                    <a 
+                        class="site-header__button {% if request.resolver_match.url_name == 'posts' %}site-header__button--active{% endif %}"
+                        href="{% url 'feed:posts' %}"
+                    >
+                        Posts
+                    </a>
+                </li>
+
+                <li>
+                    <a 
+                        class="site-header__button {% if request.resolver_match.url_name == 'subscriptions' %}site-header__button--active{% endif %}" 
+                        href="{% url 'feed:subscriptions' %}"
+                    >
+                        Abonnements
+                    </a>
+                </li>
+
                 <li>
                     <form method="post" action="{% url 'authentication:logout' %}">
                         {% csrf_token %}
 
-                        <button type="submit">
+                        <button class="site-header__button" type="submit">
                             Se déconnecter
                         </button>
                     </form>
