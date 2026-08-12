@@ -21,7 +21,7 @@
 </head>
 
 <body>
-    <div class="site-layout">
+    <div class="site__layout">
         {% include "includes/header.html" %}
 
         {% if messages %}
@@ -34,7 +34,7 @@
             </div>
         {% endif %}
 
-        <main class="site-main {% block main_class %}{% endblock %}">
+        <main class="site__main {% block main_class %}{% endblock %}">
             {% block content %}
             {% endblock content %}
         </main>

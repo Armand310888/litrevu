@@ -3,7 +3,7 @@ body {
     font-family: "Oswald", sans-serif;
 }
 
-.site-layout {
+.site__layout {
     width: 100%;
     max-width: 90rem;
     margin-inline: auto;
@@ -11,7 +11,7 @@ body {
     box-sizing: border-box;
 }
 
-.site-main {
+.site__main {
     margin-top: 1rem;
     padding: 0 4rem 2rem;
 
