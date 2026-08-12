@@ -244,7 +244,7 @@ def post_delete(request, post_type, id):
         request,
         'feed/delete.html',
         {
-            'post': post,
+            'object': post,
             'model_title': model_title,
         }
     )

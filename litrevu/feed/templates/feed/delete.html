@@ -1,5 +1,10 @@
 {% extends "base.html" %}
 {% load static %}
+{% load feed_extras %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'feed/css/post-cards.css' %}">
+{% endblock %}
 
 {% block main_class %}delete-page{% endblock %}
 
@@ -15,7 +20,16 @@ Suppression - LITRevu
         {% csrf_token %}
 
         {% if model_title %}
-            <p>Êtes-vous sûr de vouloir supprimer cet élément : {{ model_title }}</p>
+            <p>Êtes-vous sûr de vouloir supprimer cet élément :</p>
+
+            <div class="delete-page__preview">
+                {% if object|model_type == "Ticket" %}
+                    {% include "feed/includes/ticket_card.html" with ticket=object display_mode="standalone" %}
+
+                {% elif object|model_type == "Review" %}
+                    {% include "feed/includes/review_card.html" with review=object %}
+                {% endif %}
+            </div>
         {% endif %}
 
         {% if user_follow %}
