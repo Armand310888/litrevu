@@ -28,3 +28,7 @@
     width: auto;
 }
 
+.review-page__title {
+    justify-self: center;
+}
+

@@ -13,3 +13,7 @@
     max-width: 15rem;
     height: auto;
 }
+
+.ticket-page__title {
+    justify-self: center;
+}
