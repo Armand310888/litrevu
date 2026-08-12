@@ -23,20 +23,18 @@
 
     {% if user == ticket.user and display_mode == "standalone" and show_actions %}
         <div class="post-card__actions">
-            <a href="{% url 'feed:ticket-update' ticket.id %}">Modifier</a>
+            <a class="site__button" href="{% url 'feed:ticket-update' ticket.id %}">Modifier</a>
             
-            <a href="{% url 'feed:ticket-delete' ticket.id %}">
-                Supprimer
-            </a>
+            <a class="site__button" href="{% url 'feed:ticket-delete' ticket.id %}">Supprimer</a>
         </div>
     {% endif %}
 
     {% if user != ticket.user and not ticket|has_review_from:user and show_review_actions %}
-    <div class="post-card__actions">
-        <a href="{% url 'feed:review-from-ticket' ticket.id %}">
-            Créer une critique
-        </a>
-    </div>
+        <div class="post-card__actions">
+            <a class="site__button" href="{% url 'feed:review-from-ticket' ticket.id %}">
+                Créer une critique
+            </a>
+        </div>
     {% endif %}
 
 </article>

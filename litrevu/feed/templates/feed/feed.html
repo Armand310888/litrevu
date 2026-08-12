@@ -15,8 +15,8 @@ Flux - LITRevu
 
 {% block content %}
 
-<a href="{% url 'feed:ticket-new' %}">Demander une critique</a>
-<a href="{% url 'feed:review-new' %}">Créer une critique</a>
+<a class="site__button" href="{% url 'feed:ticket-new' %}">Demander une critique</a>
+<a class="site__button" href="{% url 'feed:review-new' %}">Créer une critique</a>
 
 {% for post in feed_posts %}
     {% if post|model_type == "Ticket" %}

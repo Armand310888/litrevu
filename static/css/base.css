@@ -17,4 +17,45 @@ body {
     border: 1px solid black;
 }
 
+.site__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 2.5rem;
+    width: auto;
+    min-width: 10rem;
+    box-sizing: border-box;
+
+    padding: 0.5rem 1rem;
+
+    border: 1px solid #c62828;
+    border-radius: 0.5rem;
+
+    background-color: #c62828;
+    color: white;
+
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+
+    cursor: pointer;
+}
+
+.site__button:hover {
+    background-color: #a51f1f;
+    border-color: #a51f1f;
+}
+
+.site__button:focus-visible {
+    outline: 3px solid #333;
+    outline-offset: 2px;
+}
+
+.site__button:active {
+    background-color: #861919;
+    border-color: #861919;
+}
+
 

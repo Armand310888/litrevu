@@ -33,7 +33,7 @@ Accueil - LITRevu
                 {{ form.password.errors }}
             </div>
 
-            <button type="submit">
+            <button class="site__button" type="submit">
                 Se connecter
             </button>
         </div>
@@ -42,7 +42,7 @@ Accueil - LITRevu
 
 <section class="homepage-page__signup">
     <h2>Inscrivez-vous maintenant</h2>
-    <a href="{% url 'authentication:signup' %}">S'inscrire</a>
+    <a class="site__button" href="{% url 'authentication:signup' %}">S'inscrire</a>
 </section>
 
 {% endblock content %}

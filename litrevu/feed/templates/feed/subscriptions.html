@@ -27,7 +27,7 @@ Abonnements - LITRevu
                 {{ form.username.errors }}
             </div>
 
-            <button type="submit">
+            <button class="site__button" type="submit">
             Envoyer
             </button>
         </div>
@@ -45,7 +45,7 @@ Abonnements - LITRevu
 
             <p>{{ follow.followed_user.username }}</p>
 
-            <a href="{% url 'feed:unsubscribe-user' follow.id %}" class="subscriptions-page__submit">
+            <a class="site__button subscriptions-page__submit" href="{% url 'feed:unsubscribe-user' follow.id %}">
                 Se désabonner
             </a>
         </form>

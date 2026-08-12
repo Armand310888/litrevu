@@ -10,11 +10,9 @@
     
     {% if show_actions %}
         <div class="post-card__actions">
-            <a href="{% url 'feed:review-update' review.id %}">Modifier</a>
+            <a class="site__button" href="{% url 'feed:review-update' review.id %}">Modifier</a>
             
-            <a href="{% url 'feed:review-delete' review.id %}">
-                Supprimer
-            </a>
+            <a class="site__button" href="{% url 'feed:review-delete' review.id %}">Supprimer</a>
 
         </div>
     {% endif %}
