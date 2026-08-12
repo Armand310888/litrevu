@@ -21,6 +21,16 @@
     <div class="site-layout">
         {% include "includes/header.html" %}
 
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p class="message message--{{ message.tags }}">
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
         <main class="site-main {% block main_class %}{% endblock %}">
             {% block content %}
             {% endblock content %}

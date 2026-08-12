@@ -144,6 +144,16 @@ def review_from_ticket(request, id):
         id=id,
     )
 
+    if Review.objects.filter(
+        user=request.user,
+        ticket=ticket
+    ).exists():
+        messages.error(
+            request,
+            "Vous avez déjà publié une critique pour ce ticket."
+        )
+        return redirect('feed:feed')
+
     review_form = ReviewForm()
 
     if request.method == 'POST':
