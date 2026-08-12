@@ -20,11 +20,7 @@ Flux - LITRevu
 
 {% for post in feed_posts %}
     {% if post|model_type == "Ticket" %}
-        {% include "feed/includes/ticket_card.html" with ticket=post display_mode="standalone" %}
-        
-        {% if user != post.user and not post|has_review_from:user %}
-            <a href="{% url 'feed:review-from-ticket' post.id %}">Créer une critique</a>
-        {% endif %}
+        {% include "feed/includes/ticket_card.html" with ticket=post display_mode="standalone" show_review_actions=True %}
     
     {% elif post|model_type == "Review" %}
         {% include "feed/includes/review_card.html" with review=post show_review_actions=True %}
