@@ -39,10 +39,16 @@ Revues - LITRevu
             {% csrf_token %}
 
             {% include "feed/includes/review_form.html" %}
+            
+            <div class="site__actions">
+                <button class="site__button" type="button" onclick="history.back()">
+                    Annuler
+                </button>
 
-            <button class="site__button review-form-page__submit" type="submit">
-                Envoyer
-            </button>
+                <button class="site__button" type="submit">
+                    Envoyer
+                </button>
+            </div>
         </form>
     </section>  
 
@@ -65,9 +71,15 @@ Revues - LITRevu
 
             {% include "feed/includes/review_form.html" %}
 
-            <button class="site__button review-form-page__submit" type="submit">
-                Envoyer
-            </button>
+            <div class="site__actions">
+                <button class="site__button" type="button" onclick="history.back()">
+                    Annuler
+                </button>
+
+                <button class="site__button" type="submit">
+                    Envoyer
+                </button>
+            </div>
         </section>
         
     </form>

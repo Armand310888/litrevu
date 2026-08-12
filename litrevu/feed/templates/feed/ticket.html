@@ -29,9 +29,15 @@ Demander une critique - LITRevu
 
     {% include "feed/includes/ticket_form.html" %}
 
-    <button class="site__button ticket-form-page__submit" type="submit">
-        Envoyer
-    </button>
+    <div class="site__actions">
+        <button class="site__button" type="button" onclick="history.back()">
+            Annuler
+        </button>
+
+        <button class="site__button" type="submit">
+            Envoyer
+        </button>
+    </div>
 
 </form>
 

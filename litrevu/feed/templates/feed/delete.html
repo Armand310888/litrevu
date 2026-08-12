@@ -21,7 +21,13 @@ Suppression - LITRevu
         {% if user_follow %}
             <p>Êtes-vous sûr de vouloir vous désabonner de : {{ user_follow.followed_user.username }}</p>
         {% endif %}
-        
-        <button class="site__button" type="submit">Je confirme</button>
+
+        <div class="site__actions">
+            <button class="site__button" type="button" onclick="history.back()">
+                Annuler
+            </button>
+
+            <button class="site__button" type="submit">Je confirme</button>
+        </div>
     </form>
 {% endblock %}
