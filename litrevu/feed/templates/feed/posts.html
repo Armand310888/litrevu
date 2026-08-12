@@ -16,13 +16,30 @@ Posts - LITRevu
 {% block content %}
 <h2>Vos posts</h2>
 
-{% for post in user_posts %}
-    {% if post|model_type == "Ticket" %}
-        {% include "feed/includes/ticket_card.html" with ticket=post display_mode="standalone" show_actions=True %}
+{% for instance in page_obj %}
+    {% if instance|model_type == "Ticket" %}
+        {% include "feed/includes/ticket_card.html" with ticket=instance display_mode="standalone" show_actions=True %}
     
-    {% elif post|model_type == "Review" %}
-        {% include "feed/includes/review_card.html" with review=post show_actions=True %}
+    {% elif instance|model_type == "Review" %}
+        {% include "feed/includes/review_card.html" with review=instance show_actions=True %}
     {% endif %}
 {% endfor %}
+
+    <span>
+        {% if page_obj.has_previous %}
+            <a href="?page=1">« première</a>
+            <a href="?page={{ page_obj.previous_page_number }}">précédente</a>
+        {% endif %}
+    
+        <span>
+            Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}.
+
+        </span>
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">suivante</a>
+            
+            <a href="?page={{ page_obj.paginator.num_pages }}">dernière »</a>
+        {% endif %}
+    </span>
 
 {% endblock content %}

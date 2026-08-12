@@ -2,6 +2,7 @@ from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.core.paginator import Paginator
 from itertools import chain
 from django.db.models import Q
 
@@ -40,10 +41,15 @@ def feed(request):
         reverse=True,
     )
 
+    paginator = Paginator(feed_posts, 6)
+    page = request.GET.get('page')
+
+    page_obj = paginator.get_page(page)
+
     return render(
         request,
         'feed/feed.html',
-        {'feed_posts': feed_posts}
+        {'page_obj': page_obj}
     )
 
 
@@ -256,10 +262,14 @@ def posts(request):
         reverse=True,
     )
 
+    paginator = Paginator(user_posts, 6)
+    page = request.GET.get('page')
+    page_obj = paginator.get_page(page)
+
     return render(
         request,
         'feed/posts.html',
-        {'user_posts': user_posts}
+        {'page_obj': page_obj}
     )
 
 
