@@ -1,4 +1,3 @@
-from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
@@ -16,11 +15,9 @@ from feed.models import Ticket, Review, UserFollows
 def feed(request):
     current_user = request.user
 
-    # Récupère les identifiants des utilisateurs suivis
     following = UserFollows.objects.filter(user=current_user)
     followed_users = following.values_list('followed_user', flat=True)
 
-    # Récupère les tickets et reviews pertinentes pour le flux
     feed_tickets = Ticket.objects.filter(
         Q(user__in=followed_users)
         | Q(user=current_user)
@@ -31,7 +28,6 @@ def feed(request):
         | Q(ticket__user=current_user)
     )
 
-    # Fusionne les tickets et reviews et les trie par ordre antéchronologique
     feed_posts = sorted(
         chain(
             feed_tickets,
@@ -84,6 +80,7 @@ def ticket_update(request, id):
         id=id,
         user=request.user,
     )
+
     ticket_form = TicketForm(instance=ticket)
 
     if request.method == 'POST':

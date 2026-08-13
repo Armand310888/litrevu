@@ -41,23 +41,19 @@ class FollowUserForm(forms.Form):
     def clean_username(self):
         username = self.cleaned_data["username"]
 
-        # 1. Rechercher l'utilisateur
         try:
             followed_user = User.objects.get(username=username)
 
-        # 2. Lever une ValidationError s'il n'existe pas
         except User.DoesNotExist:
             raise forms.ValidationError(
                 "Cet utilisateur n'existe pas."
             )
 
-        # 3. Vérifier qu'il ne s'agit pas de self.current_user
         if followed_user == self.current_user:
             raise forms.ValidationError(
                 "Vous ne pouvez pas vous suivre vous-même."
             )
 
-        # 4. Vérifier que l'abonnement n'existe pas déjà
         if UserFollows.objects.filter(
             user=self.current_user,
             followed_user=followed_user,
@@ -66,6 +62,4 @@ class FollowUserForm(forms.Form):
                 "Vous êtes déjà abonné à cet utilisateur."
             )
 
-        # 5. Retourner la valeur nettoyée
         return followed_user
-    

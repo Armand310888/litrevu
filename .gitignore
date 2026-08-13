@@ -5,3 +5,6 @@
 __pycache__/
 *.py[cod]
 *$py.class
+
+# Flake8 reports
+flake8-report/
