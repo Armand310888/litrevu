@@ -1,7 +1,9 @@
+{% load feed_extras %}
+
 <article class="post-card review-card">
     <h3 class="post-card__title">Vous avez publié une critique</h3>
     <p class="post-card__date">{{ review.time_created|date:"H:i, d F Y " }}</p>
-    <h4 class="review-card__headline">{{ review.headline }} {{ review.rating }}</h4>
+    <h4 class="review-card__headline"><span class="review-card__headline-text">"{{ review.headline }}"</span>  -  {{ review.rating|stars }}</h4>
     <p class="review-card__body">{{ review.body }}</p>
 
     <div class="review-card__ticket">

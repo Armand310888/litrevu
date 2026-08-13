@@ -32,6 +32,7 @@
 .ticket-card__book-title {
     grid-column: 1 / -1;
     grid-row: 2;
+    font-style: italic;
 }
 
 .ticket-card__body {
@@ -67,6 +68,10 @@
 .review-card__headline {
     grid-column: 1 / -1;
     grid-row: 2;
+}
+
+.review-card__headline-text {
+    font-style: italic;
 }
 
 .review-card__body {

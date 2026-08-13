@@ -23,3 +23,8 @@ def display_poster(context, user):
     if user == context['user']:
         return 'Vous'
     return user.username
+
+
+@register.filter
+def stars(rating):
+    return rating * "★" + (5 - rating) * "☆"
