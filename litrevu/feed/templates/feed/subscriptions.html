@@ -42,7 +42,11 @@ Abonnements - LITRevu
         <div class="subscriptions-page__following-form">
             <p>{{ follow.followed_user.username }}</p>
 
-            <a class="site__button" href="{% url 'feed:unsubscribe-user' follow.id %}">
+            <a 
+                class="site__button" 
+                href="{% url 'feed:unsubscribe-user' follow.id %}"
+                aria-label="Se désabonner de {{ follow.followed_user.username }}"
+            >
                 Se désabonner
             </a>
         </div>

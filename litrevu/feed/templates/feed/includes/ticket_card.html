@@ -23,9 +23,21 @@
 
     {% if user == ticket.user and display_mode == "standalone" and show_actions %}
         <div class="post-card__actions">
-            <a class="site__button" href="{% url 'feed:ticket-update' ticket.id %}">Modifier</a>
+            <a
+                class="site__button"
+                href="{% url 'feed:ticket-update' ticket.id %}"
+                aria-label="Modifier le ticket {{ ticket.title }}"
+            >
+                Modifier
+            </a>
             
-            <a class="site__button" href="{% url 'feed:ticket-delete' ticket.id %}">Supprimer</a>
+            <a
+                class="site__button"
+                href="{% url 'feed:ticket-delete' ticket.id %}"
+                aria-label="Supprimer le ticket {{ ticket.title }}"
+            >
+                Supprimer
+            </a>
         </div>
     {% endif %}
 

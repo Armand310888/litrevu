@@ -3,7 +3,22 @@
 <article class="post-card review-card">
     <h3 class="post-card__title">Vous avez publié une critique</h3>
     <p class="post-card__date">{{ review.time_created|date:"H:i, d F Y " }}</p>
-    <h4 class="review-card__headline"><span class="review-card__headline-text">"{{ review.headline }}"</span>  -  {{ review.rating|stars }}</h4>
+
+    <h4 
+        class="review-card__headline"
+    >
+        <span class="review-card__headline-text">
+            "{{ review.headline }}"
+        </span>
+        -
+        <span aria-hidden="true">
+            {{ review.rating|stars }}
+        </span>
+        <span class="visually-hidden">
+            Note : {{ review.rating }} sur 5
+        </span>
+    </h4>
+
     <p class="review-card__body">{{ review.body }}</p>
 
     <div class="review-card__ticket">
@@ -12,9 +27,21 @@
     
     {% if show_actions %}
         <div class="post-card__actions">
-            <a class="site__button" href="{% url 'feed:review-update' review.id %}">Modifier</a>
+            <a
+                class="site__button"
+                href="{% url 'feed:review-update' review.id %}"
+                aria-label="Modifier la critique {{ review.headline }}"
+            >
+                Modifier
+            </a>
             
-            <a class="site__button" href="{% url 'feed:review-delete' review.id %}">Supprimer</a>
+            <a
+                class="site__button"
+                href="{% url 'feed:review-delete' review.id %}"
+                aria-label="Supprimer la critique {{ review.headline }}"
+            >
+                Supprimer
+            </a>
 
         </div>
     {% endif %}

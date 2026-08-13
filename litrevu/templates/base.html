@@ -21,11 +21,15 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content" >
+        Aller au contenu principal
+    </a>
+
     <div class="site__layout">
         {% include "includes/header.html" %}
 
         {% if messages %}
-            <div class="messages">
+            <div class="messages" role="status">
                 {% for message in messages %}
                     <p class="message message--{{ message.tags }}">
                         {{ message }}
@@ -34,7 +38,11 @@
             </div>
         {% endif %}
 
-        <main class="site__main {% block main_class %}{% endblock %}">
+        <main 
+            class="site__main {% block main_class %}{% endblock %}"
+            id="main-content"
+            tabindex="-1"
+        >
             {% block content %}
             {% endblock content %}
         </main>
