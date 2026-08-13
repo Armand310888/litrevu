@@ -39,18 +39,13 @@ Abonnements - LITRevu
     <h2 class="subscriptions-page__title">Abonnements</h2>
 
     {% for follow in following %}
-        <form
-            method="post"
-            class="subscriptions-page__following-form"
-        >
-            {% csrf_token %}
-
+        <div class="subscriptions-page__following-form">
             <p>{{ follow.followed_user.username }}</p>
 
             <a class="site__button" href="{% url 'feed:unsubscribe-user' follow.id %}">
                 Se désabonner
             </a>
-        </form>
+        </div>
     {% empty %}
         <p>Vous ne suivez encore aucun utilisateur.</p>
     {% endfor %}
