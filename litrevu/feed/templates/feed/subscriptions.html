@@ -13,10 +13,11 @@ Abonnements - LITRevu
 
 {% block content %}
 <section class="subscriptions-page__follow">
-    <h2>Suivre d'autres utilisateurs</h2>
+    <h2 class="subscriptions-page__title">Suivre d'autres utilisateurs</h2>
 
     <form
         method="post" 
+        class="subscriptions-page__follow-form"
     >
         {% csrf_token %}
 
@@ -35,17 +36,18 @@ Abonnements - LITRevu
 </section>
 
 <section class="subscriptions-page__following">
-    <h2>Abonnements</h2>
+    <h2 class="subscriptions-page__title">Abonnements</h2>
 
     {% for follow in following %}
         <form
             method="post"
+            class="subscriptions-page__following-form"
         >
             {% csrf_token %}
 
             <p>{{ follow.followed_user.username }}</p>
 
-            <a class="site__button subscriptions-page__submit" href="{% url 'feed:unsubscribe-user' follow.id %}">
+            <a class="site__button" href="{% url 'feed:unsubscribe-user' follow.id %}">
                 Se désabonner
             </a>
         </form>
@@ -55,7 +57,7 @@ Abonnements - LITRevu
 </section>    
 
 <section class="subscriptions-page__followers">
-    <h2>Abonnés</h2>
+    <h2 class="subscriptions-page__title">Abonnés</h2>
 
     {% for follow in followers %}
         <p>{{ follow.user.username }}</p>

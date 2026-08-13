@@ -1,0 +1,48 @@
+.subscriptions-page__follow,
+.subscriptions-page__following,
+.subscriptions-page__followers {
+    display: flex;
+    flex-direction: column;
+    gap: 0rem;
+    margin-bottom: 2rem;
+}
+
+.subscriptions-page__follow-form {
+    width: 100%;
+}
+
+.subscriptions-page__follow-form .form {
+    flex-direction: row;
+    width: 100%;
+    align-items: flex-end;
+    gap: 2rem;
+}
+
+.subscriptions-page__follow-form .form .form-field {
+    width: min(100%, 35rem);
+}
+
+.subscriptions-page__following-form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 2rem;
+}
+
+.subscriptions-page__following-form .site__button {
+
+}
+
+.subscriptions-page__following-form p,
+.subscriptions-page__followers p,
+.subscriptions-page__follow-form input {
+    width: min(100%, 35rem);
+    box-sizing: border-box;
+
+    border: 1px solid black;
+    padding: 0.5rem;
+    height: 2.5rem;
+
+    font: inherit;
+    line-height: 1.5;
+}
