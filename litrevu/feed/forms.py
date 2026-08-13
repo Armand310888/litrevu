@@ -16,6 +16,7 @@ class TicketForm(forms.ModelForm):
 
 class ReviewForm(forms.ModelForm):
     rating = forms.TypedChoiceField(
+        label="Evaluation (min : 0 - max : 5)",
         choices=Review.RATING_CHOICES,
         coerce=int,
         widget=forms.RadioSelect,
